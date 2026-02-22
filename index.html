@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad 3 - Primeros Auxilios</title>
+<style>
+:root {
+  --azul: #0066cc;
+  --azul-claro: #3399ff;
+  --naranja: #ff9933;
+  --verde: #00cc88;
+  --lila: #9966ff;
+  --bg: #ffffff;
+  --texto: #1a1a2e;
+  --gris: #f5f7fa;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.presentation {
+  width: 95vw;
+  height: 90vh;
+  max-width: 1400px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.slide-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 3rem 4rem;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.5s ease;
+  overflow-y: auto;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide.prev {
+  transform: translateX(-100%);
+}
+
+h1 {
+  font-size: 4rem;
+  color: var(--azul);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 2.8rem;
+  color: var(--azul);
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 2rem;
+  color: var(--naranja);
+  margin-bottom: 1rem;
+}
+
+h4 {
+  font-size: 1.5rem;
+  color: var(--lila);
+  margin-bottom: 0.8rem;
+}
+
+p, li {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  color: var(--texto);
+  margin-bottom: 0.8rem;
+}
+
+ul, ol {
+  margin-left: 2rem;
+  margin-bottom: 1rem;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--azul);
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  height: calc(100% - 120px);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background: var(--gris);
+  border-left: 5px solid var(--azul);
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card h4 {
+  color: var(--azul);
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.highlight {
+  background: linear-gradient(120deg, #ffeaa7 0%, #fdcb6e 100%);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--naranja);
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  margin: 0.3rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.tag:hover {
+  transform: scale(1.05);
+}
+
+.case-box {
+  background: #e8f4f8;
+  border: 2px dashed var(--azul);
+  padding: 1.2rem;
+  border-radius: 10px;
+  margin: 0.8rem 0;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.case-box:hover {
+  background: #d1edf7;
+}
+
+.answer {
+  display: none;
+  margin-top: 0.8rem;
+  padding: 1rem;
+  background: white;
+  border-left: 4px solid var(--verde);
+  border-radius: 5px;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+.case-box.revealed .answer {
+  display: block;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  background: var(--gris);
+  border-top: 3px solid var(--azul);
+}
+
+.btn {
+  background: var(--azul);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn:hover {
+  background: var(--azul-claro);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,102,204,0.3);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.slide-counter {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--azul);
+}
+
+@media (max-width: 1024px) {
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="presentation">
+  <div class="slide-container">
+    
+    <!-- SLIDE 1: Portada -->
+    <div class="slide active">
+      <span class="badge">UNIDAD 3 - FICDE</span>
+      <div class="grid-2">
+        <div>
+          <h1>PRIMEROS<br><span style="color: var(--naranja);">AUXILIOS</span></h1>
+          <p style="font-size: 1.5rem; margin-top: 2rem;">Protocolos avanzados para emergencias extrahospitalarias</p>
+          <div style="margin-top: 2rem;">
+            <span class="tag" onclick="goToSlide(3)">OVACE</span>
+            <span class="tag" onclick="goToSlide(7)">Inmersión</span>
+            <span class="tag" onclick="goToSlide(12)">Hipotermia</span>
+            <span class="tag" onclick="goToSlide(20)">Trauma</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Objetivos del Curso</h4>
+          <ul>
+            <li>Dominar técnicas de soporte vital básico y avanzado</li>
+            <li>Reconocer emergencias críticas tiempo-dependientes</li>
+            <li>Aplicar protocolos de inmovilización y control de sangrado</li>
+            <li>Gestionar botiquines profesionales por nivel de complejidad</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Agenda -->
+    <div class="slide">
+      <span class="badge">CONTENIDOS</span>
+      <h2>Plan de la Unidad</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Módulo 1: Vía Aérea</h4>
+          <ul>
+            <li>Evaluación XABCDE</li>
+            <li>OVACE en adultos, niños y lactantes</li>
+            <li>Asfixia por inmersión y RCP específica</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Módulo 2: Temperatura</h4>
+          <ul>
+            <li>Hipotermia: clasificación y recalentamiento</li>
+            <li>Congelamiento local</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Módulo 3: Neurológico</h4>
+          <ul>
+            <li>Alteración de consciencia (AEIOU-TIPS)</li>
+            <li>Crisis convulsivas y status epiléptico</li>
+            <li>ACV y glucemia</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Módulo 4: Trauma</h4>
+          <ul>
+            <li>Control de hemorragias (3H)</li>
+            <li>Fracturas e inmovilización</li>
+            <li>Quemaduras</li>
+            <li>Botiquines especializados</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: XABCDE -->
+    <div class="slide">
+      <span class="badge">EVALUACIÓN INICIAL</span>
+      <h2>Prioridades XABCDE</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Secuencia Crítica</h3>
+          <ul style="font-size: 1.4rem;">
+            <li><strong>X</strong> - eXsanguinación (hemorragia masiva)</li>
+            <li><strong>A</strong> - Vía Aérea + control cervical</li>
+            <li><strong>B</strong> - Breathing (respiración)</li>
+            <li><strong>C</strong> - Circulación</li>
+            <li><strong>D</strong> - Déficit neurológico</li>
+            <li><strong>E</strong> - Exposición + ambiente</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Reglas de Oro</h4>
+          <p><strong>1. Seguridad de escena:</strong> No ser segunda víctima</p>
+          <p><strong>2. Activar SEM:</strong> En paralelo, no esperar</p>
+          <p><strong>3. No mover:</strong> Salvo peligro inminente</p>
+          <p><strong>4. Documentar:</strong> Hora, acciones, hallazgos</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: OVACE Fundamentos -->
+    <div class="slide">
+      <span class="badge">OVACE 1/4</span>
+      <h2>Obstrucción Vía Aérea</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Fisiopatología</h3>
+          <p>Emergencia tiempo-dependiente: <span class="highlight">hipoxia cerebral en 4-6 minutos</span></p>
+          <ul>
+            <li><strong>Parcial:</strong> Flujo reducido, tos efectiva, estridor</li>
+            <li><strong>Completa:</strong> Cese de flujo, cianosis rápida</li>
+            <li><strong>Laringoespasmo:</strong> 10-20% casos "ahogamiento seco"</li>
+          </ul>
+          <h4 style="margin-top: 1.5rem;">Signo Universal</h4>
+          <p>Manos al cuello, incapacidad para hablar</p>
+        </div>
+        <div>
+          <div class="card">
+            <h4>Clasificación</h4>
+            <p><strong>Leve:</strong> Tos fuerte, puede hablar → Solo animar a toser y vigilar</p>
+            <p style="margin-top: 1rem;"><strong>Grave:</strong> Tos inefectiva o ausente, no habla, cianosis → Desobstrucción inmediata</p>
+          </div>
+          <div class="card" style="margin-top: 1rem; background: #ffe6e6;">
+            <h4 style="color: #c0152f;">⚠️ ERROR FATAL</h4>
+            <p>Barrido digital a ciegas puede impactar el objeto más profundo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: OVACE Adulto -->
+    <div class="slide">
+      <span class="badge">OVACE 2/4</span>
+      <h2>Técnica Adulto/Niño</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Protocolo AHA 2025</h3>
+          <p>Alternar series hasta resolver o colapso:</p>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>5 Golpes Interescapulares</h4>
+            <ul>
+              <li>Víctima inclinada hacia adelante</li>
+              <li>Base de la mano entre omóplatos</li>
+              <li>Golpes secos y firmes hacia arriba</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>5 Compresiones Abdominales (Heimlich)</h4>
+            <ul>
+              <li>Desde atrás, brazos rodeando cintura</li>
+              <li>Puño entre ombligo y xifoides</li>
+              <li>Compresión rápida: adentro y arriba</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Si Pierde Consciencia</h4>
+          <ol>
+            <li>Acostar en posición supina</li>
+            <li>Activar SEM inmediatamente</li>
+            <li>Iniciar RCP con compresiones torácicas</li>
+            <li>Antes de ventilar: buscar objeto VISIBLE y retirarlo</li>
+            <li>NO hacer barrido a ciegas</li>
+            <li>Continuar ciclos 30:2</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: OVACE Lactante -->
+    <div class="slide">
+      <span class="badge">OVACE 3/4</span>
+      <h2>Técnica Lactante (&lt;1 año)</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Diferencias Críticas</h3>
+          <p class="highlight">NO compresiones abdominales (riesgo lesión hepática)</p>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Secuencia Lactante</h4>
+            <ol>
+              <li>Posición prono sobre antebrazo</li>
+              <li>Cabeza más baja que cuerpo</li>
+              <li>Sostener mandíbula firmemente</li>
+              <li><strong>5 golpes interescapulares</strong></li>
+              <li>Girar a supino (técnica sandwich)</li>
+              <li><strong>5 compresiones torácicas</strong> (2 dedos, ~1.5 cm)</li>
+              <li>Repetir hasta expulsión o colapso</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="background: #fff3e0;">
+            <h4>Precauciones</h4>
+            <ul>
+              <li>NUNCA colgar boca abajo</li>
+              <li>Sostener SIEMPRE cabeza y cuello</li>
+              <li>Compresiones en misma ubicación que RCP</li>
+              <li>Si colapsa: RCP lactante + revisar boca antes de ventilar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: OVACE Casos -->
+    <div class="slide">
+      <span class="badge">OVACE 4/4</span>
+      <h2>Práctica: Casos Clínicos</h2>
+      <div class="grid-3">
+        <div class="case-box" onclick="this.classList.toggle('revealed')">
+          <strong>CASO 1:</strong> Adulto tose fuerte, puede hablar entre toses
+          <div class="answer">OVACE leve → Solo animar a toser, no intervenir, vigilar empeoramiento</div>
+        </div>
+        <div class="case-box" onclick="this.classList.toggle('revealed')">
+          <strong>CASO 2:</strong> Niño 5 años, tos inefectiva, estridor, cianosis
+          <div class="answer">OVACE grave → SEM + alternar 5 espalda + 5 abdominales hasta resolver</div>
+        </div>
+        <div class="case-box" onclick="this.classList.toggle('revealed')">
+          <strong>CASO 3:</strong> Lactante 8 meses, cianótico, no llora
+          <div class="answer">OVACE grave lactante → 5 espalda + 5 torácicas. Si colapsa: RCP + revisar boca</div>
+        </div>
+        <div class="case-box" onclick="this.classList.toggle('revealed')">
+          <strong>CASO 4:</strong> Adulto colapsa durante maniobra
+          <div class="answer">Supino, SEM, RCP inmediato. Antes de ventilar: mirar boca, retirar solo si visible</div>
+        </div>
+        <div class="case-box" onclick="this.classList.toggle('revealed')">
+          <strong>CASO 5:</strong> Embarazada 8 meses, OVACE grave
+          <div class="answer">Compresiones TORÁCICAS (no abdominales). Alternar con golpes espalda</div>
+        </div>
+        <div class="case-box" onclick="this.classList.toggle('revealed')">
+          <strong>CASO 6:</strong> Expulsa objeto pero sigue con estridor
+          <div class="answer">SEM obligatorio (fragmento residual o edema). O₂, vigilancia continua</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: Inmersión 1 -->
+    <div class="slide">
+      <span class="badge">INMERSIÓN 1/5</span>
+      <h2>Asfixia por Inmersión</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Fisiopatología</h3>
+          <p>Insuficiencia respiratoria por submersión. <span class="highlight">Hipoxia es el mecanismo lesional primario</span></p>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Secuencia del Ahogamiento</h4>
+            <ol>
+              <li>Inmersión: pánico, apnea voluntaria</li>
+              <li>Laringoespasmo (10-20% "seco")</li>
+              <li>Aspiración de líquido</li>
+              <li>Hipoxia, shunt pulmonar</li>
+              <li>Paro cardiorrespiratorio</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h4>Agua Dulce vs Salada</h4>
+            <p><strong>Dulce:</strong> Hemodilución, colapso alveolar</p>
+            <p><strong>Salada:</strong> Edema pulmonar osmótico</p>
+            <p style="margin-top: 1rem; font-weight: bold; color: var(--azul);">Tratamiento prehospitalario: IDÉNTICO (oxigenación/ventilación)</p>
+          </div>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Factores de Riesgo</h4>
+            <ul>
+              <li>Edad: niños &lt;5 años, adultos jóvenes</li>
+              <li>Alcohol/drogas (50% casos adultos)</li>
+              <li>Trauma cervical (zambullida)</li>
+              <li>Hipotermia (agua fría)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: Inmersión Rescate -->
+    <div class="slide">
+      <span class="badge">INMERSIÓN 2/5</span>
+      <h2>Rescate Seguro</h2>
+      <div class="grid-2">
+        <div>
+          <h3>NO convertirse en segunda víctima</h3>
+          <div class="card">
+            <h4>Secuencia de Rescate</h4>
+            <ol style="font-size: 1.4rem;">
+              <li><strong>ALCANZAR:</strong> Palo, rama, toalla (sin entrar al agua)</li>
+              <li><strong>LANZAR:</strong> Salvavidas, cuerda</li>
+              <li><strong>REMAR:</strong> Bote, tabla, kayak</li>
+              <li><strong>IR (nadar):</strong> SOLO si rescatista entrenado + flotador + aproximación por detrás</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="background: #ffe6e6;">
+            <h4>Control Cervical</h4>
+            <p><strong>Sospechar en:</strong> Zambullida, caída, víctima inconsciente, signos neurológicos</p>
+            <p style="margin-top: 1rem;"><strong>Técnica:</strong> Inmovilizar en agua (rodillo) + tabla espinal</p>
+            <p style="margin-top: 1rem; font-weight: bold;">Prioridad: Sacar del agua CON control &gt; hipotetizar lesión</p>
+          </div>
+          <div class="card" style="margin-top: 1rem; background: #fff3e0;">
+            <h4>Errores Fatales</h4>
+            <ul>
+              <li>Saltar sin entrenamiento</li>
+              <li>No pedir ayuda antes de actuar</li>
+              <li>Ignorar posible trauma cervical</li>
+              <li>Retrasar RCP por "drenar agua"</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: RCP Inmersión -->
+    <div class="slide">
+      <span class="badge">INMERSIÓN 3/5</span>
+      <h2>RCP en Ahogamiento</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Prioridad: Ventilación Precoz</h3>
+          <p>ILCOR 2025: Causa respiratoria requiere <span class="highlight">5 ventilaciones antes de compresiones</span></p>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Algoritmo Específico</h4>
+            <ol>
+              <li>Seguridad, sacar del agua</li>
+              <li>Evaluar respuesta y respiración</li>
+              <li><strong>Si no respira:</strong> Activar SEM + 5 VENTILACIONES</li>
+              <li>Evaluar pulso (10 seg)</li>
+              <li><strong>Sin pulso:</strong> Compresiones 30:2</li>
+              <li><strong>Pulso presente pero no respira:</strong> Ventilaciones 1 cada 5-6 seg</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="background: #ffe6e6;">
+            <h4>⚠️ MITO PELIGROSO</h4>
+            <p style="font-size: 1.5rem; font-weight: bold;">"Colgar boca abajo para drenar agua"</p>
+            <p>Es INÚTIL y PELIGROSO:</p>
+            <ul>
+              <li>Retrasa ventilación crítica</li>
+              <li>Provoca vómito y aspiración</li>
+              <li>No drena los pulmones</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Manejo del Vómito</h4>
+            <p>Frecuente por agua y contenido gástrico</p>
+            <ul>
+              <li>Si vomita: Girar en bloque (control cervical)</li>
+              <li>Limpiar boca rápido</li>
+              <li>Volver a RCP inmediatamente</li>
+              <li>NO suspender RCP por vómito</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 11: Complicaciones Inmersión -->
+    <div class="slide">
+      <span class="badge">INMERSIÓN 4/5</span>
+      <h2>Complicaciones Post-Rescate</h2>
+      <p style="font-size: 1.4rem; font-weight: bold; color: var(--naranja);">Incluso víctimas "recuperadas" pueden desarrollar complicaciones graves hasta 24 horas después</p>
+      <div class="grid-2" style="margin-top: 1.5rem;">
+        <div class="card">
+          <h4>Edema Pulmonar Retardado</h4>
+          <p><strong>Tiempo:</strong> Hasta 24h post-inmersión</p>
+          <p><strong>Mecanismo:</strong> Lesión alveolar, aumento de permeabilidad</p>
+          <p><strong>Síntomas:</strong></p>
+          <ul>
+            <li>Disnea progresiva</li>
+            <li>Taquipnea, cianosis</li>
+            <li>Crepitantes pulmonares</li>
+            <li>Tos con esputo espumoso</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Criterios de Derivación Hospitalaria</h4>
+          <ul style="font-size: 1.3rem;">
+            <li>Requirió RCP o ventilación asistida</li>
+            <li>Alteración de consciencia (Glasgow &lt;15)</li>
+            <li>Dificultad respiratoria, SpO₂ &lt;95%</li>
+            <li>Tos persistente, dolor torácico</li>
+            <li>Hipotermia (T° &lt;35°C)</li>
+            <li>Trauma asociado</li>
+            <li>Inmersión prolongada (&gt;1 min)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 12: Hipotermia 1 -->
+    <div class="slide">
+      <span class="badge">HIPOTERMIA 1/4</span>
+      <h2>Hipotermia: Clasificación</h2>
+      <p>Temperatura central &lt; 35°C</p>
+      <div class="grid-2" style="margin-top: 1.5rem;">
+        <div>
+          <div class="card">
+            <h4>Leve (32-35°C)</h4>
+            <ul>
+              <li>Tiritona intensa</li>
+              <li>Consciente, confusión leve</li>
+              <li>Taquicardia compensatoria</li>
+              <li>Piel fría, palidez</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Moderada (28-32°C)</h4>
+            <ul>
+              <li><strong>NO tirita</strong> (termogénesis agotada)</li>
+              <li>Confusión marcada, letargo</li>
+              <li>Bradicardia</li>
+              <li>Rigidez muscular</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="background: #ffe6e6;">
+            <h4>Grave (&lt;28°C)</h4>
+            <ul>
+              <li>Inconsciente</li>
+              <li>Signos vitales imperceptibles</li>
+              <li>Riesgo de fibrilación ventricular</li>
+              <li>Pupilas dilatadas, arreflexia</li>
+            </ul>
+            <p style="margin-top: 1rem; font-weight: bold; color: #c0152f;">Manipulación brusca puede desencadenar FV fatal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 13: Hipotermia Manejo -->
+    <div class="slide">
+      <span class="badge">HIPOTERMIA 2/4</span>
+      <h2>Manejo y Recalentamiento</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>✓ Lo que SÍ hacer</h4>
+          <ol>
+            <li><strong>Retirar ropa mojada</strong> (cortar si necesario, sin movimientos bruscos)</li>
+            <li><strong>"Empaquetar":</strong> Manta térmica + aislante del suelo</li>
+            <li><strong>Recalentamiento activo (tronco):</strong> Bolsas calientes en axilas/ingles (NUNCA directo a piel)</li>
+            <li>Proteger del viento y lluvia</li>
+            <li>Monitorear signos vitales</li>
+          </ol>
+        </div>
+        <div class="card" style="background: #ffe6e6;">
+          <h4>✗ Lo que NO hacer</h4>
+          <ul>
+            <li><strong>NO frotar</strong> extremidades</li>
+            <li><strong>NO dar alcohol</strong></li>
+            <li><strong>NO calentar extremidades</strong> antes que tronco (shock por retorno venoso frío)</li>
+            <li><strong>NO manipular bruscamente</strong> (riesgo arritmia)</li>
+            <li><strong>NO dar nada por boca</strong> si inconsciente</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 1rem; background: #fff3e0;">
+        <h4>RCP en Hipotermia</h4>
+        <p style="font-size: 1.3rem;">"No está muerto hasta que está caliente y muerto"</p>
+        <p>Continuar RCP durante traslado. Desfibrilación puede no funcionar hasta &gt;30°C</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 14: Congelamiento -->
+    <div class="slide">
+      <span class="badge">HIPOTERMIA 3/4</span>
+      <h2>Congelamiento (Frostbite)</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Lesión Tisular por Cristales de Hielo</h3>
+          <p>Común en zonas distales: nariz, orejas, dedos de manos y pies</p>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Grados de Congelamiento</h4>
+            <ul>
+              <li><strong>Superficial:</strong> Piel blanca/amarillenta, entumecida, edema</li>
+              <li><strong>Profundo:</strong> Tejido duro, ampollas hemorrágicas, necrosis</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="background: #fff3e0;">
+            <h4>Tratamiento</h4>
+            <ul>
+              <li><strong>NO descongelar</strong> si hay riesgo de volver a congelarse (daño masivo)</li>
+              <li>NO reventar ampollas</li>
+              <li>Separar dedos con gasas estériles</li>
+              <li>Si traslado seguro: Baño maría tibio (37-39°C) durante 20-30 min</li>
+              <li>Analgesia (dolor intenso al descongelar)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 15: Consciencia -->
+    <div class="slide">
+      <span class="badge">CONSCIENCIA 1/3</span>
+      <h2>Alteración de Consciencia</h2>
+      <h3>AEIOU-TIPS (Causas)</h3>
+      <div class="grid-2" style="margin-top: 1rem;">
+        <div>
+          <ul style="font-size: 1.4rem;">
+            <li><strong>A</strong>lcohol / Acidosis</li>
+            <li><strong>E</strong>pilepsia / Electrolitos</li>
+            <li><strong>I</strong>nsulina (Hipo/Hiperglucemia)</li>
+            <li><strong>O</strong>verdose (Drogas/Opiáceos)</li>
+            <li><strong>U</strong>remia</li>
+          </ul>
+        </div>
+        <div>
+          <ul style="font-size: 1.4rem;">
+            <li><strong>T</strong>rauma / Temperatura</li>
+            <li><strong>I</strong>nfección (Sepsis/Meningitis)</li>
+            <li><strong>P</strong>sicosis / Poison (Veneno)</li>
+            <li><strong>S</strong>troke (ACV) / Shock</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 1.5rem;">
+        <h4>Evaluación AVPU</h4>
+        <p style="font-size: 1.4rem;"><strong>A</strong>lerta | <strong>V</strong>erbal (responde a voz) | <strong>P</strong>ain (responde a dolor) | <strong>U</strong>nresponsive (no responde)</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 16: ACV y Glucemia -->
+    <div class="slide">
+      <span class="badge">CONSCIENCIA 2/3</span>
+      <h2>ACV y Emergencias Glucémicas</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Escala Cincinnati (ACV)</h4>
+          <ol>
+            <li><strong>Asimetría facial:</strong> Pedir que sonría</li>
+            <li><strong>Debilidad en brazos:</strong> Levantar ambos 10 seg</li>
+            <li><strong>Habla anormal:</strong> Repetir frase simple</li>
+          </ol>
+          <p style="margin-top: 1rem; font-weight: bold; color: var(--naranja);">Tiempo es Cerebro: Traslado INMEDIATO a centro con trombolisis</p>
+        </div>
+        <div>
+          <div class="card">
+            <h4>Hipoglucemia (&lt;70 mg/dL)</h4>
+            <p><strong>Clínica:</strong> Piel fría y sudorosa, confusión rápida, temblor, agresividad</p>
+            <p><strong>Tratamiento:</strong></p>
+            <ul>
+              <li>Si consciente: Azúcar, jugo, bebida dulce</li>
+              <li>Si inconsciente: Glucagón IM o Dextrosa IV (NO dar nada por boca)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 17: Convulsiones -->
+    <div class="slide">
+      <span class="badge">CONSCIENCIA 3/3</span>
+      <h2>Crisis Convulsiva</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Tipos de Crisis</h3>
+          <ul>
+            <li><strong>Tónico-Clónica:</strong> Pérdida consciencia, rigidez, sacudidas</li>
+            <li><strong>Ausencia:</strong> Desconexión breve (mirada fija)</li>
+            <li><strong>Febril:</strong> Lactantes por fiebre alta rápida</li>
+          </ul>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Manejo Durante Crisis</h4>
+            <ol>
+              <li><strong>NO sujetar</strong> a la persona</li>
+              <li>Proteger cabeza (almohada, ropa)</li>
+              <li><strong>NO meter nada en la boca</strong></li>
+              <li>Contar el tiempo de duración</li>
+              <li>Aflojar ropa ajustada</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="background: #ffe6e6;">
+            <h4>Status Epiléptico</h4>
+            <p>Convulsión &gt; 5 minutos o repetidas sin recuperar consciencia</p>
+            <p style="font-weight: bold; margin-top: 1rem;">EMERGENCIA VITAL: SEM inmediato</p>
+          </div>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Post-Ictal (Después)</h4>
+            <ul>
+              <li>Posición Lateral de Seguridad</li>
+              <li>Respetar confusión (puede durar minutos a horas)</li>
+              <li>Evaluar lesiones por caída</li>
+              <li>NO dar líquidos hasta que esté alerta</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 18: 3H Hemorragias -->
+    <div class="slide">
+      <span class="badge">3H: HEMORRAGIAS 1/2</span>
+      <h2>Control de Sangrado</h2>
+      <h3>Stop the Bleed - Secuencia de Control</h3>
+      <div class="grid-3" style="margin-top: 1.5rem;">
+        <div class="card">
+          <h4>1. Presión Directa</h4>
+          <p>Primer paso SIEMPRE</p>
+          <ul>
+            <li>Fuerte y continua</li>
+            <li>Con gasas o tela limpia</li>
+            <li>Directamente sobre la herida</li>
+            <li>NO soltar para "ver"</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>2. Empaquetamiento</h4>
+          <p>(Wound Packing)</p>
+          <ul>
+            <li>En heridas profundas</li>
+            <li>Ingles, axilas, cuello</li>
+            <li>Meter gasa hasta topar</li>
+            <li>Presionar sobre el packing</li>
+          </ul>
+        </div>
+        <div class="card" style="background: #ffe6e6;">
+          <h4>3. Torniquete</h4>
+          <p>Extremidades con sangrado masivo</p>
+          <ul>
+            <li>"Alto y Apretado"</li>
+            <li>5-7 cm proximal a herida</li>
+            <li><strong>NO aflojar</strong></li>
+            <li>Anotar hora de colocación</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 19: Shock -->
+    <div class="slide">
+      <span class="badge">3H: HEMORRAGIAS 2/2</span>
+      <h2>Shock Hipovolémico</h2>
+      <p style="font-size: 1.3rem;">La hemorragia no controlada lleva al shock: perfusión inadecuada de órganos vitales</p>
+      <div class="grid-2" style="margin-top: 1.5rem;">
+        <div class="card">
+          <h4>Signos de Alarma</h4>
+          <ul>
+            <li>Pulso rápido y débil (radial ausente)</li>
+            <li>Piel pálida, fría y sudorosa</li>
+            <li>Relleno capilar &gt; 2 segundos</li>
+            <li>Alteración mental (ansiedad → letargo → coma)</li>
+            <li>Sed intensa</li>
+            <li>Taquipnea (respiración rápida)</li>
+          </ul>
+        </div>
+        <div class="card" style="background: #fff3e0;">
+          <h4>Manejo Prehospitalario</h4>
+          <ol>
+            <li><strong>Controlar sangrado</strong> (prioridad absoluta)</li>
+            <li>Tumbar al paciente (supino)</li>
+            <li>Elevar piernas 30° (si no hay trauma)</li>
+            <li>Abrigar (prevenir hipotermia)</li>
+            <li>NO dar líquidos por boca</li>
+            <li>Traslado urgente</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 20: Fracturas -->
+    <div class="slide">
+      <span class="badge">TRAUMA 1/4</span>
+      <h2>Fracturas y Luxaciones</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Clasificación</h3>
+          <ul>
+            <li><strong>Cerrada:</strong> Hueso roto, piel intacta</li>
+            <li><strong>Abierta:</strong> Hueso visible, riesgo infección y sangrado</li>
+            <li><strong>Luxación:</strong> Hueso fuera de articulación, deformidad marcada</li>
+          </ul>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Signos Clínicos</h4>
+            <ul>
+              <li>Dolor intenso localizado</li>
+              <li>Deformidad visible</li>
+              <li>Impotencia funcional</li>
+              <li>Edema y equimosis</li>
+              <li>Crepitación ósea</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Protocolo de Manejo</h4>
+          <ol>
+            <li><strong>Evaluar pulso distal</strong> (antes y después de inmovilizar)</li>
+            <li><strong>NO intentar acomodar</strong> (excepto en manos/pies SIN pulso y por experto)</li>
+            <li><strong>Inmovilizar en posición encontrada</strong></li>
+            <li>Férula rígida: incluir articulación arriba y abajo</li>
+            <li>Controlar hemorragia si hay herida</li>
+            <li>Hielo indirecto (20 min)</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 21: Síndrome Compartimental -->
+    <div class="slide">
+      <span class="badge">TRAUMA 2/4</span>
+      <h2>Complicaciones del Trauma</h2>
+      <div class="grid-2">
+        <div class="card" style="background: #ffe6e6;">
+          <h4>Síndrome Compartimental (GRAVE)</h4>
+          <p>Aumento crítico de presión en compartimiento muscular</p>
+          <p style="margin-top: 1rem;"><strong>Causas:</strong> Fractura, vendaje muy apretado, aplastamiento</p>
+          <h4 style="margin-top: 1.5rem;">Signos (5P)</h4>
+          <ul style="font-size: 1.3rem;">
+            <li><strong>P</strong>ain (Dolor extremo, desproporcionado)</li>
+            <li><strong>P</strong>alidez</li>
+            <li><strong>P</strong>arestesias (hormigueo)</li>
+            <li><strong>P</strong>ulse (Pulso distal ausente)</li>
+            <li><strong>P</strong>arálisis</li>
+          </ul>
+          <p style="margin-top: 1rem; font-weight: bold;">Acción: Aflojar vendaje, traslado URGENTE (requiere fasciotomía)</p>
+        </div>
+        <div>
+          <div class="card">
+            <h4>RICE (Esguinces)</h4>
+            <ul>
+              <li><strong>R</strong>est: Reposo, no apoyar</li>
+              <li><strong>I</strong>ce: Hielo indirecto 20 min cada 2h</li>
+              <li><strong>C</strong>ompression: Vendaje compresivo (no muy apretado)</li>
+              <li><strong>E</strong>levation: Elevar miembro sobre nivel corazón</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 22: Inmovilización -->
+    <div class="slide">
+      <span class="badge">TRAUMA 3/4</span>
+      <h2>Técnicas de Inmovilización</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h4>Cabestrillo</h4>
+          <p>Para: Brazo, clavícula, escápula</p>
+          <ul>
+            <li>Pañuelo triangular</li>
+            <li>Antebrazo en ángulo 90°</li>
+            <li>Mano ligeramente elevada</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Férula Rígida</h4>
+          <p>Para: Pierna, antebrazo</p>
+          <ul>
+            <li>Cartón, madera, periódicos enrollados</li>
+            <li>Almohadillar prominencias óseas</li>
+            <li>Fijar articulación arriba y abajo</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Sindactilia</h4>
+          <p>Para: Dedos</p>
+          <ul>
+            <li>Unir dedo lesionado al sano adyacente</li>
+            <li>Gasa entre dedos</li>
+            <li>Cinta adhesiva suave</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 23: Quemaduras -->
+    <div class="slide">
+      <span class="badge">TRAUMA 4/4</span>
+      <h2>Quemaduras</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Profundidad</h3>
+          <ul>
+            <li><strong>1° (Epidérmica):</strong> Roja, dolor, sin ampolla</li>
+            <li><strong>2° (Dérmica):</strong> Ampollas, dolor intenso</li>
+            <li><strong>3° (Total):</strong> Blanca/negra, indolora, acartonada</li>
+          </ul>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Regla de los 9 (Extensión)</h4>
+            <ul>
+              <li>Cabeza: 9%</li>
+              <li>Cada brazo: 9%</li>
+              <li>Cada pierna: 18%</li>
+              <li>Tronco anterior: 18%</li>
+              <li>Tronco posterior: 18%</li>
+              <li>Genitales: 1%</li>
+            </ul>
+            <p style="margin-top: 0.5rem;"><em>Palma del paciente = 1%</em></p>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Manejo Inicial</h4>
+          <ol>
+            <li><strong>Detener el proceso:</strong> Agua corriente tibia 15-20 min (NO helada)</li>
+            <li>Retirar joyas y ropa (si no está adherida)</li>
+            <li>Cubrir con film plástico o gasa vaselinada</li>
+            <li><strong>NO</strong> aplicar cremas, dentífrico, manteca</li>
+            <li><strong>NO</strong> romper ampollas</li>
+            <li>Prevenir hipotermia en grandes quemados</li>
+          </ol>
+          <div style="margin-top: 1rem; background: #fff3e0; padding: 1rem; border-radius: 8px;">
+            <strong>Química:</strong> Lavado continuo &gt;30 min. Si polvo (cal): cepillar ANTES de mojar
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 24: Intoxicaciones -->
+    <div class="slide">
+      <span class="badge">INTOXICACIONES 1/3</span>
+      <h2>Manejo General</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Vías de Exposición</h3>
+          <ul style="font-size: 1.4rem;">
+            <li>Ingestión (oral)</li>
+            <li>Inhalación (gases, vapores)</li>
+            <li>Inyección (picaduras, agujas)</li>
+            <li>Contacto (piel, ojos)</li>
+          </ul>
+          <div class="card" style="margin-top: 1.5rem;">
+            <h4>Reglas de Oro</h4>
+            <ol>
+              <li><strong>Seguridad de escena</strong> (¿hay gas/químico?)</li>
+              <li><strong>NO provocar vómito</strong> (salvo indicación médica precisa)</li>
+              <li>Llevar envase/muestra al hospital</li>
+              <li>Llamar a Centro Toxicológico</li>
+              <li>Monitorizar vía aérea</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card" style="background: #ffe6e6;">
+          <h4>Cuándo NO provocar vómito</h4>
+          <ul>
+            <li>Cáusticos (ácidos, álcalis)</li>
+            <li>Derivados del petróleo</li>
+            <li>Objetos cortantes</li>
+            <li>Paciente inconsciente</li>
+            <li>Convulsionando</li>
+            <li>&gt;2 horas post-ingesta</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 25: Toxíndromes -->
+    <div class="slide">
+      <span class="badge">INTOXICACIONES 2/3</span>
+      <h2>Toxíndromes Comunes</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h4>Opiáceos</h4>
+          <p><strong>Clínica:</strong></p>
+          <ul>
+            <li>Coma</li>
+            <li>Miosis (pupilas puntiformes)</li>
+            <li>Depresión respiratoria</li>
+          </ul>
+          <p style="margin-top: 1rem;"><strong>Antídoto:</strong> Naloxona (Narcan) IM/IV</p>
+        </div>
+        <div class="card">
+          <h4>Colinérgico</h4>
+          <p>(Insecticidas organofosforados)</p>
+          <p><strong>Clínica SLUDGE:</strong></p>
+          <ul>
+            <li>Salivación</li>
+            <li>Lágrimas</li>
+            <li>Vómito/Diarrea</li>
+            <li>Sudor</li>
+          </ul>
+          <p style="margin-top: 1rem;"><strong>Antídoto:</strong> Atropina</p>
+        </div>
+        <div class="card">
+          <h4>Monóxido (CO)</h4>
+          <p><strong>Clínica:</strong></p>
+          <ul>
+            <li>Cefalea intensa</li>
+            <li>Náuseas, mareo</li>
+            <li>Confusión, sueño</li>
+            <li>Piel "cereza" (tardío)</li>
+          </ul>
+          <p style="margin-top: 1rem;"><strong>Tratamiento:</strong> Aire libre + O₂ 100%</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 26: Mordeduras -->
+    <div class="slide">
+      <span class="badge">INTOXICACIONES 3/3</span>
+      <h2>Mordeduras y Picaduras</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Ofidios (Serpientes)</h4>
+          <p><strong>Manejo:</strong></p>
+          <ol>
+            <li>Calmar al paciente (agitación distribuye veneno)</li>
+            <li>Inmovilizar miembro bajo nivel del corazón</li>
+            <li>Retirar anillos, pulseras</li>
+            <li><strong>NO</strong> succionar, NO cortar, NO torniquete</li>
+            <li>Traslado para suero antiofídico</li>
+          </ol>
+        </div>
+        <div>
+          <div class="card">
+            <h4>Arácnidos / Insectos</h4>
+            <ul>
+              <li>Hielo local (indirecto)</li>
+              <li>Elevación del miembro</li>
+              <li>Analgesia</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top: 1rem; background: #ffe6e6;">
+            <h4>⚠️ Alerta Anafilaxia</h4>
+            <p>Dificultad respiratoria, hinchazón facial, urticaria generalizada</p>
+            <p style="margin-top: 0.5rem; font-weight: bold;">→ Adrenalina IM inmediato (0.3-0.5 mg)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 27: Botiquín Básico -->
+    <div class="slide">
+      <span class="badge">BOTIQUINES 1/4</span>
+      <h2>Botiquín Básico (Hogar/Oficina)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Material de Curación</h4>
+          <ul>
+            <li>Gasas estériles (varios tamaños)</li>
+            <li>Vendas de gasa</li>
+            <li>Vendas elásticas</li>
+            <li>Apósitos adhesivos (curitas)</li>
+            <li>Cinta adhesiva</li>
+            <li>Algodón</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Instrumental y Otros</h4>
+          <ul>
+            <li>Tijera punta roma</li>
+            <li>Pinzas</li>
+            <li>Guantes descartables</li>
+            <li>Termómetro</li>
+            <li>Linterna</li>
+            <li>Manta térmica</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Antisépticos</h4>
+          <ul>
+            <li>Clorhexidina o alcohol 70%</li>
+            <li>Agua oxigenada</li>
+            <li>Suero fisiológico</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Medicación Básica</h4>
+          <ul>
+            <li>Analgésicos (paracetamol)</li>
+            <li>Antiinflamatorios</li>
+            <li>Antihistamínicos</li>
+            <li>Sales de rehidratación</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 28: Botiquín Vehicular -->
+    <div class="slide">
+      <span class="badge">BOTIQUINES 2/4</span>
+      <h2>Botiquín Vehicular</h2>
+      <p style="font-size: 1.3rem;">Además del contenido básico, agregar:</p>
+      <div class="grid-3" style="margin-top: 1.5rem;">
+        <div class="card">
+          <h4>Equipamiento Específico</h4>
+          <ul>
+            <li>Manta térmica</li>
+            <li>Chaleco reflectante</li>
+            <li>Linterna con pilas extra</li>
+            <li>Triángulos de señalización</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Trauma y Sangrado</h4>
+          <ul>
+            <li>Gasas grandes (10×10 cm)</li>
+            <li>Vendas compresivas</li>
+            <li>Tijera corta-cinturón</li>
+            <li>Pañuelos triangulares</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Información</h4>
+          <ul>
+            <li>Manual de primeros auxilios</li>
+            <li>Números de emergencia</li>
+            <li>Datos médicos del conductor</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 29: Botiquín Avanzado -->
+    <div class="slide">
+      <span class="badge">BOTIQUINES 3/4</span>
+      <h2>Botiquín Industrial/Avanzado</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Material Trauma</h3>
+          <div class="card">
+            <h4>Control de Hemorragias</h4>
+            <ul>
+              <li>Torniquetes (CAT, SOFT-T)</li>
+              <li>Vendas israelíes compresivas</li>
+              <li>Gasas hemostáticas (QuickClot, Celox)</li>
+              <li>Parches torácicos (sello para neumotórax)</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Inmovilización</h4>
+            <ul>
+              <li>Férulas SAM (moldeables)</li>
+              <li>Collarines cervicales</li>
+              <li>Tabla espinal</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3>Vía Aérea y Ventilación</h3>
+          <div class="card">
+            <h4>Equipamiento Respiratorio</h4>
+            <ul>
+              <li>Cánulas orofaríngeas (Guedel)</li>
+              <li>Resucitador manual (BVM)</li>
+              <li>Mascarillas con reservorio</li>
+              <li>Aspirador portátil</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Medicación</h4>
+            <ul>
+              <li>Adrenalina autoinyectable</li>
+              <li>Glucagón</li>
+              <li>Aspirina</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 30: Mantenimiento Botiquín -->
+    <div class="slide">
+      <span class="badge">BOTIQUINES 4/4</span>
+      <h2>Mantenimiento y Gestión</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Control Periódico</h4>
+          <ul>
+            <li><strong>Mensual:</strong> Verificar fechas de vencimiento</li>
+            <li><strong>Trimestral:</strong> Revisar integridad de empaques</li>
+            <li><strong>Semestral:</strong> Inventario completo</li>
+            <li>Reponer inmediatamente lo usado</li>
+            <li>Mantener lista de contenido actualizada</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Condiciones de Almacenamiento</h4>
+          <ul>
+            <li>Lugar fresco y seco</li>
+            <li>Protegido de luz solar</li>
+            <li>Fácil acceso, identificado</li>
+            <li>Fuera del alcance de niños</li>
+            <li>Sin candado (emergencias)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 1rem; background: #fff3e0;">
+        <h4>Capacitación del Personal</h4>
+        <p>Todo el equipo debe saber:</p>
+        <ul>
+          <li>Ubicación del botiquín</li>
+          <li>Contenido básico</li>
+          <li>Protocolos de uso</li>
+          <li>A quién reportar uso o faltantes</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SLIDE 31: Repaso Crítico -->
+    <div class="slide">
+      <span class="badge">REPASO</span>
+      <h2>Conceptos Críticos</h2>
+      <div class="grid-2">
+        <div>
+          <div class="card" style="background: #ffe6e6;">
+            <h4>Emergencias Tiempo-Dependientes</h4>
+            <ul>
+              <li><strong>OVACE:</strong> 4-6 min → daño cerebral</li>
+              <li><strong>Hemorragia masiva:</strong> Shock en minutos</li>
+              <li><strong>ACV:</strong> Ventana trombolisis 4.5h</li>
+              <li><strong>Status epiléptico:</strong> &gt;5 min requiere fármacos</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top: 1rem;">
+            <h4>Errores Fatales a Evitar</h4>
+            <ul>
+              <li>Barrido digital a ciegas en OVACE</li>
+              <li>"Drenar agua" en ahogamiento</li>
+              <li>Calentar extremidades antes que tronco (hipotermia)</li>
+              <li>Provocar vómito en cáusticos</li>
+              <li>Aflojar torniquete</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Prioridades ABC</h4>
+          <p style="font-size: 1.4rem;">En OVACE y ahogamiento: <span class="highlight">Vía aérea es TODO</span></p>
+          <p style="margin-top: 1rem; font-size: 1.4rem;">En trauma: <span class="highlight">Control de hemorragia ANTES que vía aérea</span> (X antes que A)</p>
+          <p style="margin-top: 1rem; font-size: 1.4rem;">En paro: <span class="highlight">Compresiones de calidad</span> (excepto ahogamiento: 5 ventilaciones primero)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 32: Práctica Integrada -->
+    <div class="slide">
+      <span class="badge">PRÁCTICA</span>
+      <h2>Escenarios Integrados</h2>
+      <div class="grid-2">
+        <div class="case-box" onclick="this.classList.toggle('revealed')">
+          <strong>ESCENARIO 1:</strong> Accidente de moto. Paciente inconsciente, sangrado profuso en muslo, deformidad en brazo.
+          <div class="answer">
+            1. Seguridad escena<br>
+            2. SEM<br>
+            3. X: Torniquete en muslo<br>
+            4. A: Control cervical + vía aérea<br>
+            5. B: Ventilación<br>
+            6. Inmovilizar brazo DESPUÉS
+          </div>
+        </div>
+        <div class="case-box" onclick="this.classList.toggle('revealed')">
+          <strong>ESCENARIO 2:</strong> Niño rescatado de piscina, inconsciente, no respira, cianótico.
+          <div class="answer">
+            1. Sacar del agua (control cervical si clavado)<br>
+            2. SEM<br>
+            3. 5 VENTILACIONES<br>
+            4. Evaluar pulso<br>
+            5. RCP 30:2 si no pulso<br>
+            6. NO "drenar"
+          </div>
+        </div>
+        <div class="case-box" onclick="this.classList.toggle('revealed')">
+          <strong>ESCENARIO 3:</strong> Montañista confuso, no tirita, piel fría, pulso débil.
+          <div class="answer">
+            Hipotermia moderada:<br>
+            1. Manipular MUY suave<br>
+            2. Ropa seca<br>
+            3. Empaquetar<br>
+            4. Calentar TRONCO<br>
+            5. SEM
+          </div>
+        </div>
+        <div class="case-box" onclick="this.classList.toggle('revealed')">
+          <strong>ESCENARIO 4:</strong> Adulto convulsiona 7 minutos, no cede.
+          <div class="answer">
+            Status epiléptico:<br>
+            1. SEM URGENTE<br>
+            2. Proteger<br>
+            3. Anotar tiempo<br>
+            4. Preparar BVM y aspiración<br>
+            5. Posición lateral al terminar
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 33: Cierre -->
+    <div class="slide">
+      <span class="badge">CIERRE</span>
+      <div class="grid-2">
+        <div>
+          <h1 style="color: var(--naranja);">¡FELICITACIONES!</h1>
+          <h2>Has completado la Unidad 3</h2>
+          <p style="font-size: 1.4rem; margin-top: 2rem;">
+            Ahora dominas los protocolos esenciales de primeros auxilios para emergencias extrahospitalarias.
+          </p>
+          <p style="font-size: 1.3rem; margin-top: 1rem;">
+            La diferencia entre un rescatista promedio y uno excepcional no está solo en el conocimiento, sino en la <span class="highlight">decisión rápida y la acción correcta bajo presión</span>.
+          </p>
+        </div>
+        <div>
+          <div class="card">
+            <h4>Próximos Pasos</h4>
+            <ul>
+              <li>Evaluación práctica con simuladores</li>
+              <li>Certificación en SVB/ACLS</li>
+              <li>Práctica regular de habilidades psicomotoras</li>
+              <li>Actualización continua de protocolos</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top: 1rem; background: var(--gris);">
+            <h4>Recuerda</h4>
+            <p style="font-style: italic;">"El mejor protocolo es el que salva vidas. No dudes, actúa."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- NAVEGACIÓN -->
+  <div class="footer-nav">
+    <button class="btn" id="btnPrev" onclick="previousSlide()">← Anterior</button>
+    <span class="slide-counter" id="counter">1 / 33</span>
+    <button class="btn" id="btnNext" onclick="nextSlide()">Siguiente →</button>
+  </div>
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+const counter = document.getElementById('counter');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+
+function showSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  slides[currentSlide].classList.add('prev');
+  
+  currentSlide = n;
+  if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+  if (currentSlide < 0) currentSlide = 0;
+  
+  slides.forEach(s => s.classList.remove('prev'));
+  slides[currentSlide].classList.add('active');
+  
+  counter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+  
+  btnPrev.disabled = currentSlide === 0;
+  btnNext.disabled = currentSlide === totalSlides - 1;
+}
+
+function nextSlide() {
+  if (currentSlide < totalSlides - 1) {
+    showSlide(currentSlide + 1);
+  }
+}
+
+function previousSlide() {
+  if (currentSlide > 0) {
+    showSlide(currentSlide - 1);
+  }
+}
+
+function goToSlide(n) {
+  showSlide(n);
+}
+
+// Navegación por teclado
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') nextSlide();
+  if (e.key === 'ArrowLeft') previousSlide();
+});
+
+// Inicializar
+showSlide(0);
+</script>
+
+</body>
+</html>
